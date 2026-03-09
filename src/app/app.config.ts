@@ -5,7 +5,8 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection( { eventCoalescing: true }),
+    // Esta linha abaixo é a que resolve o erro NG0908
+    provideZoneChangeDetection({ eventCoalescing: true }), 
     provideRouter(routes),
     provideHttpClient()
   ]
